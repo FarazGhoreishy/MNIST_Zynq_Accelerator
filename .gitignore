@@ -221,3 +221,85 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ---------------------------------------------------------------------------
+# MNIST dataset and generated machine-learning artifacts
+# Keep downloaded data and training outputs local; track source and exported
+# hardware parameter headers instead.
+# ---------------------------------------------------------------------------
+ML/data/*
+!ML/data/.gitkeep
+ML/datasets/
+ML/checkpoints/
+ML/runs/
+ML/outputs/
+*.pt
+*.pth
+*.ckpt
+
+# ---------------------------------------------------------------------------
+# Vivado / Vitis / Vitis HLS generated files
+# Keep Tcl, HDL, HLS source, constraints and testbenches under version control.
+# Put generated projects and build products under the corresponding build/
+# directories.
+# ---------------------------------------------------------------------------
+.Xil/
+*.jou
+*.str
+*.wdb
+*.vcd
+*.pb
+*.cache/
+*.runs/
+*.sim/
+*.hw/
+*.ip_user_files/
+*.gen/
+*.dcp
+*.bit
+*.ltx
+*.xsa
+*.hwh
+*.mcs
+*.prm
+*.mmi
+*.xpr
+*.hlsprj
+*.spr
+
+# Vitis HLS generated solutions and build products
+HLS/build/
+HLS/**/solution*/
+HLS/**/csim/
+HLS/**/syn/
+HLS/**/impl/
+
+# Vivado generated projects and build products
+Vivado/build/
+
+# Vitis Embedded Software workspace and compiled application products
+.metadata/
+Software/**/build/
+Software/**/Debug/
+Software/**/Release/
+*.elf
+*.map
+*.o
+*.a
+
+# General generated output directories
+build/
+output/
+reports/generated/
+Verification/generated/
+
+# Windows / macOS / editor temporary files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+*.swp
+*.swo
+*~
+
