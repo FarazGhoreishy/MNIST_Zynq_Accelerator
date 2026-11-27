@@ -8,7 +8,7 @@ The model is trained and evaluated on a Windows laptop using PyTorch and an NVID
 
 - Dataset: MNIST (28 × 28 grayscale images, 10 classes)
 - Initial network: compact two-convolution CNN
-- Initial inference arithmetic: INT8 weights and activations, INT32 accumulation
+- Initial inference arithmetic (M2 target): signed INT8 weights, unsigned 8-bit inputs/ReLU activations, INT32 accumulation
 - Weight storage: compile-time parameters embedded in PL-local memory (BRAM where inferred)
 - PS-PL control: AXI4-Lite
 - Accelerator DDR access: HLS AXI master connected through a Zynq HP port
@@ -43,4 +43,4 @@ Downloaded MNIST data, training checkpoints, generated Vivado/Vitis projects, bi
 
 ## Current status
 
-M0 (ML environment): GPU training smoke test, MNIST loading and Git exclusions passed on the Windows laptop. See [M0 verification and setup](Documentation/M0_ML_Environment.md). M1 (FP32 CNN model development) is next. Hardware environment verification is deferred until the hardware development phase.
+M0 (ML environment): **passed**, including the reusable GPU verification script. See [M0 verification and setup](Documentation/M0_ML_Environment.md). M1 (FP32 CNN): implementation available; training and held-out test evaluation on the development laptop are pending. See [M1 CNN specification](Documentation/M1_FP32_CNN.md). Hardware environment verification is deferred until the hardware development phase.

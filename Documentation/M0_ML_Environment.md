@@ -17,6 +17,7 @@ Reported from the development laptop on 2026-11-27:
 | cuDNN | 92600 (reported integer version) |
 | pip check | No broken requirements found |
 | CNN training smoke test | PASS; GPU convolution, backward pass and Adam step |
+| Reusable environment script | PASS; GPU matrix multiplication, CNN gradient and weight update, MNIST train/test checks |
 | MNIST | 60,000 train / 10,000 test; FP32 1 x 28 x 28 tensors in [0, 1] |
 | Git exclusions | PASS for .venv and downloaded MNIST |
 
@@ -41,10 +42,11 @@ Use the process-scoped policy only if activation is blocked. Alternatively, run
 A compatible NVIDIA driver is required. A standalone CUDA Toolkit is not needed
 for these prebuilt PyTorch wheels.
 
-The requirements file pins the CUDA-specific PyTorch and TorchVision builds.
-Supporting package versions were not supplied in the original verification
-output; a full dependency lock is pending. Use `python -m pip freeze` to capture
-the exact installed versions.
+The requirements file pins all direct dependencies. The complete reported
+`pip freeze` snapshot is stored in `requirements-lock.txt`; install with
+`python -m pip install -r requirements-lock.txt` to recreate the package
+versions on the same Windows/Python/CUDA platform. A clean reinstall from
+the lock has not yet been independently tested.
 
 ## Repeatable checks
 
@@ -55,9 +57,10 @@ git check-ignore .venv/pyvenv.cfg
 git check-ignore ML/data/MNIST/raw/train-images-idx3-ubyte
 ```
 
-The script additionally tests GPU matrix multiplication and verifies that the
-optimizer actually changes the weights. These extra checks were not yet
-reported from the laptop when this document was written.
+The user subsequently ran `python ML/verify_environment.py` successfully on
+the Windows development laptop. Both GPU matrix multiplication and the CNN
+forward/backward/optimizer checks passed, including actual weight updates.
+The full M0 ML verification is complete.
 
 ## Scope
 
