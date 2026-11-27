@@ -1,0 +1,11 @@
+# Windows x86-64 / Python 3.12 / NVIDIA CUDA 13.2
+# Install inside the project venv: python -m pip install -r requirements.txt
+--extra-index-url https://download.pytorch.org/whl/cu132
+torch==2.15.0+cu132
+torchvision==0.29.2+cu132
+# Supporting packages: exact installed versions to be captured after verification.
+numpy
+Pillow
+matplotlib
+scikit-learn
+tqdm

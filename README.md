@@ -43,4 +43,4 @@ Downloaded MNIST data, training checkpoints, generated Vivado/Vitis projects, bi
 
 ## Current status
 
-Project skeleton created. Milestone M0 (Windows/PyTorch/CUDA environment verification) is next.
+M0 (ML environment): GPU training smoke test, MNIST loading and Git exclusions passed on the Windows laptop. See [M0 verification and setup](Documentation/M0_ML_Environment.md). M1 (FP32 CNN model development) is next. Hardware environment verification is deferred until the hardware development phase.
