@@ -43,4 +43,4 @@ Downloaded MNIST data, training checkpoints, generated Vivado/Vitis projects, bi
 
 ## Current status
 
-M0 (ML environment): **passed**, including the reusable GPU verification script. See [M0 verification and setup](Documentation/M0_ML_Environment.md). M1 (FP32 CNN): implementation available; training and held-out test evaluation on the development laptop are pending. See [M1 CNN specification](Documentation/M1_FP32_CNN.md). Hardware environment verification is deferred until the hardware development phase.
+M0 (ML environment): **passed**, including the reusable GPU verification script. See [M0 verification and setup](Documentation/M0_ML_Environment.md). M1 (FP32 CNN): **passed**, epoch-7 checkpoint, 98.46% validation accuracy and 98.42% held-out test accuracy. See [M1 results](Documentation/M1_Results.md). See [M1 CNN specification](Documentation/M1_FP32_CNN.md). Hardware environment verification is deferred until the hardware development phase.

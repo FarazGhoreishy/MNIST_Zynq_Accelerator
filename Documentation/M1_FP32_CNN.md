@@ -91,11 +91,11 @@ A state dict is stored rather than a pickled model object; it can be loaded on C
 - Offline CPU unit tests pass.
 - Default GPU training completes all 10 epochs without numerical errors.
 - Best checkpoint is readable and has the expected 9,098 parameters.
-- Official held-out test evaluation reports at least 98% accuracy (target, not a measured result yet).
+- Official held-out test evaluation reports at least 98% accuracy.
 - Single-image inference reports a label, prediction and ten finite logits, and saves the raw MNIST image.
 
 If the accuracy target is missed, investigate training/validation behavior before adjusting hyperparameters. Do not optimize repeatedly against the held-out test set.
 
 ## Status
 
-Implementation added to the repository. Actual full training, test metrics and hardware verification remain pending on the target laptop. Quantization is deferred to M2.
+M1 acceptance criteria passed on the target laptop. See [M1 results](M1_Results.md) for the reported training and evaluation results. Quantization is deferred to M2; hardware verification remains pending.
